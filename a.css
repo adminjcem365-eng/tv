@@ -1,6 +1,6 @@
-@font-face{font-family:'Noto Serif KR';font-weight:600;src:url(fonts/ns600.woff) format("woff")}
-@font-face{font-family:'Noto Serif KR';font-weight:700;src:url(fonts/ns700.woff) format("woff")}
-@font-face{font-family:'Noto Sans KR';font-weight:500;src:url(fonts/nk500.woff) format("woff")}
+@font-face{font-family:'Noto Serif KR';font-weight:600;src:url(fonts/ns600.woff?v=20261229b) format("woff")}
+@font-face{font-family:'Noto Serif KR';font-weight:700;src:url(fonts/ns700.woff?v=20261229b) format("woff")}
+@font-face{font-family:'Noto Sans KR';font-weight:500;src:url(fonts/nk500.woff?v=20261229b) format("woff")}
 *{margin:0;padding:0;box-sizing:border-box}
 
 .frame{position:absolute;left:36px;top:36px;width:5814px;height:1008px;border:5px solid #C8A76A}
@@ -19,3 +19,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#F5EEE3}
 .scene{opacity:0;transition:opacity .7s ease-in-out}
 .scene.on{opacity:1;transition:opacity .9s ease-in-out .6s}
 .still .scene{transition:none}
+/*추가*/
+.cut{position:absolute;left:150px;top:110px;width:750px;height:750px;border:4px solid #C8A76A;border-radius:18px;background:#FFFDF8}
+.cap{position:absolute;left:975px;top:225px;width:860px}
+.cap h1{font-size:150px;white-space:nowrap}.cap.sm h1{font-size:138px}
+.no{font-family:'Noto Serif KR',serif;font-weight:700;font-size:120px;line-height:1.2;margin-bottom:14px}
+.yr{position:absolute;left:0;top:255px;width:1920px;text-align:center;font-family:'Noto Serif KR',serif;font-weight:600;font-size:440px;line-height:1.1;color:#D9590B;letter-spacing:-.02em}
