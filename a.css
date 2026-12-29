@@ -1,0 +1,21 @@
+@font-face{font-family:'Noto Serif KR';font-weight:600;src:url(fonts/ns600.woff) format("woff")}
+@font-face{font-family:'Noto Serif KR';font-weight:700;src:url(fonts/ns700.woff) format("woff")}
+@font-face{font-family:'Noto Sans KR';font-weight:500;src:url(fonts/nk500.woff) format("woff")}
+*{margin:0;padding:0;box-sizing:border-box}
+
+.frame{position:absolute;left:36px;top:36px;width:5814px;height:1008px;border:5px solid #C8A76A}
+.frame2{position:absolute;left:52px;top:52px;width:5782px;height:976px;border:2px solid #DCCBA6}
+.rib{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.scene{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.a,.q{position:absolute}.q{width:640px;height:640px;padding:12px;border:4px solid #C8A76A;border-radius:18px;background:#FFFDF8}
+.txt{position:absolute;top:185px;text-align:center;white-space:nowrap}.solo{top:260px}
+h1{font-family:'Noto Serif KR',serif;font-weight:600;font-size:172px;line-height:1.24;color:#1D1A16;letter-spacing:-.025em}
+h1 b{font-weight:700}.G{color:#12875E}.O{color:#D9590B}
+.s{font-family:'Noto Sans KR',sans-serif;font-weight:500;font-size:64px;line-height:1.42;color:#4F483C;margin-top:34px}
+.after29{display:none}.is-after29 .after29{display:block}.is-after29 .before29{display:none}
+html,body{width:100%;height:100%;overflow:hidden;background:#F5EEE3}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:#F5EEE3;word-break:keep-all}
+/* 앞 장면이 먼저 사라지고 다음 장면이 나타남(글씨끼리 겹쳐 보이지 않게) */
+.scene{opacity:0;transition:opacity .7s ease-in-out}
+.scene.on{opacity:1;transition:opacity .9s ease-in-out .6s}
+.still .scene{transition:none}
