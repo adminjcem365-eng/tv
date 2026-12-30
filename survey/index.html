@@ -42,6 +42,16 @@ footer p{margin:0}footer a{color:var(--ink);font-weight:500;text-decoration:none
 .card img{display:block;width:100%;height:auto;border-bottom:1px solid rgba(200,167,106,.45)}
 .card p{margin:26px 14px 0;text-align:center;font:400 min(18px,5cqw)/1.9 'Noto Serif KR','Nanum Myeongjo',serif;color:var(--ink)}
 .card p:first-of-type{margin-top:32px}.card .from{font-weight:700}
+.ev{margin-bottom:28px}.ev h2{margin:0;text-align:center;font:700 24px/1.4 'Noto Serif KR','Nanum Myeongjo',serif;color:var(--ink)}
+.ev .when{margin:8px 0 26px;text-align:center;font-size:15px}
+.ev ul{list-style:none;margin:0;padding:0}.ev li{padding:22px 0;border-top:1px solid var(--line);text-align:center}
+.ev li span{display:block;font-size:16px;font-weight:500}.ev li b{display:block;margin-top:2px;font:700 min(27px,7.2cqw)/1.4 'Noto Serif KR','Nanum Myeongjo',serif}
+.ev li small{display:block;margin-top:4px;font-size:14px}
+.ev .g b{color:#2C7A50}.ev .o b{color:#B5501A}
+.ev .go{display:grid;gap:10px;margin-top:6px}.ev a{display:grid;place-items:center;min-height:56px;border:1px solid #292520;border-radius:2px;font:600 18px/1.3 'Noto Serif KR',serif;color:#292520;text-decoration:none}
+.ev a.call{background:#292520;color:#F4EDE3}.ev a:focus-visible{outline:2px solid var(--gold-d);outline-offset:2px}
+.ev .tiny{margin:18px 0 0;text-align:center;font-size:13px;line-height:1.6}
+.frame+.ev{margin-top:28px;margin-bottom:0}.card+.ev{margin-top:0;margin-bottom:28px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <main>
@@ -52,6 +62,16 @@ footer p{margin:0}footer a{color:var(--ink);font-weight:500;text-decoration:none
 <p><span id="yr1">올 한 해</span> 저희를 믿고 찾아 주셔서<br>진심으로 감사드립니다.</p>
 <p><span id="yr2">다가오는 2027년에는</span><br>몸도 마음도 한결 가볍고,<br>무엇보다 건강한 한 해<br>보내시기를 바랍니다.</p>
 <p class="from">지축em365의원 드림</p>
+</div></section>
+<section class="frame ev" id="ev" aria-labelledby="evt"><div>
+<h2 id="evt">리뉴얼 오픈 이벤트</h2><p class="when">2027년 2월 28일까지</p>
+<ul>
+<li class="g"><span>두피 올케어 패키지</span><b>50% 할인</b><small>6·12·18개월 코스</small></li>
+<li class="o"><span>비만 패키지</span><b>주사 한 단계 업그레이드</b></li>
+<li class="o"><span>바디 미글로우</span><b>1+1</b></li>
+</ul>
+<div class="go"><a class="call" href="tel:02-371-0911">전화 문의 02-371-0911</a><a href="https://naver.me/F3TX9lpF" target="_blank" rel="noopener">네이버에서 보기</a></div>
+<p class="tiny">시술 여부는 의료진 진료 후 결정됩니다.</p>
 </div></section>
 <div class="frame"><div>
 <section id="ask"><h1>2026년 진료 만족도 조사</h1>
@@ -76,6 +96,8 @@ const $=i=>document.getElementById(i),W=['많이 아쉬웠어요','조금 아쉬
 $('stars').innerHTML=W.map((w,i)=>`<label><input type="radio" name="star" id="star${i+1}" value="${i+1}" aria-label="${i+1}점, ${w}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.100 3.300 1.200-6.900-5-4.800 6.900-.9z"/></svg></label>`).join('');
 // 한국시간 2027-01-01 0시부터 새해 문구로 바뀜
 if(Date.now()>=Date.UTC(2026,11,31,15)){$('yr1').textContent='지난 한 해';$('yr2').textContent='2027년 새해에는'}
+// 한국시간 2027-03-01 0시부터 이벤트 칸이 저절로 빠짐
+if(Date.now()>=Date.UTC(2027,1,28,15))$('ev').hidden=true;
 const L=[...$('stars').children],say=$('say');
 $('stars').addEventListener('change',e=>{const n=+e.target.value;L.forEach((l,i)=>l.classList.toggle('on',i<n));say.className='';say.textContent=W[n-1]});
 $('f').addEventListener('submit',async e=>{e.preventDefault();
@@ -85,6 +107,6 @@ try{const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);
 const a=await(await fetch(URL_,{method:'POST',body:JSON.stringify({id,star:+document.querySelector('[name=star]:checked').value,msg:$('msg').value}),signal:c.signal})).json();clearTimeout(t);if(!a.ok)throw 0}
 catch{$('fail').hidden=false;return}finally{b.disabled=false;b.textContent='보내기'}
 const n=+document.querySelector('[name=star]:checked').value,g=$('got');g.innerHTML=g.firstElementChild.outerHTML.repeat(n);g.setAttribute('aria-label','별 5개 중 '+n+'개');
-$('f').reset();$('ask').hidden=true;$('card').hidden=true;$('done').hidden=false;scrollTo(0,0);$('done').querySelector('h1').focus({preventScroll:true})});
+$('f').reset();$('ask').hidden=true;$('card').hidden=true;document.querySelector('footer').before($('ev'));$('done').hidden=false;scrollTo(0,0);$('done').querySelector('h1').focus({preventScroll:true})});
 }</script>
 </body></html>
